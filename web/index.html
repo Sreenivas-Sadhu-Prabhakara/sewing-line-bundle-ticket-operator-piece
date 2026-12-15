@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Sewing-Line Bundle Ticket &amp; Operator Piece-Rate · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Bundle Ticket &amp; Piece-Rate <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Textiles &amp; apparel · India and the Philippines</p>
+    <h1>Bundle tickets, operator scans and a payout sheet a worker can check</h1>
+    <p class="lede">Barcoded tickets per cut lot and size. One scan per operation, paid once, to one operator, at the rate that was in force when it was scanned. Live work in progress by operation, and a shift payout sheet that shows the bundle, the pieces, the rate and the arithmetic — because coupon counting is what gets argued about.</p>
+    <div class="who">
+      <span class="pill">Garment sewing units on the bundle and coupon system</span>
+      <span class="pill">Append-only register · corrections, never edits</span>
+      <span class="pill">Runs on your own machine</span>
+    </div>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+  <div id="problems"></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="scan" aria-pressed="true">Scan a coupon</button>
+    <button type="button" data-tab="bundle" aria-pressed="false">Look up a bundle</button>
+    <button type="button" data-tab="wip" aria-pressed="false">Work in progress</button>
+    <button type="button" data-tab="payout" aria-pressed="false">Shift payout sheet</button>
+    <button type="button" data-tab="gaps" aria-pressed="false">Missed scans</button>
+    <button type="button" data-tab="tickets" aria-pressed="false">Cut lots &amp; tickets</button>
+    <button type="button" data-tab="setup" aria-pressed="false">Setup &amp; data</button>
+  </nav>
+
+  <!-- ───────── scan ───────── -->
+  <section class="card panel" id="panel-scan">
+    <h2>Scan a coupon</h2>
+    <p class="hint">Pass the ticket barcode over the reader with the cursor in the ticket box, pick the operation and the operator, and record. The same coupon can be scanned as many times as a noisy line makes it get scanned: it is paid once.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="scan-ticket">Bundle ticket <span class="hint">the code under the barcode</span></label>
+        <div class="inp"><input type="text" id="scan-ticket" autocomplete="off" spellcheck="false" placeholder="LOT-1001-M-01"></div>
+      </div>
+      <div class="field">
+        <label for="scan-op">Operation <span class="hint">from the style's bill</span></label>
+        <select id="scan-op"></select>
+      </div>
+      <div class="field">
+        <label for="scan-operator">Operator <span class="hint">card number</span></label>
+        <select id="scan-operator"></select>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="scan-pieces">Pieces <span class="hint">leave blank for the whole bundle</span></label>
+        <div class="inp"><input type="number" id="scan-pieces" min="1" step="1" inputmode="numeric"></div>
+      </div>
+      <div class="field">
+        <label for="scan-shift">Shift date <span class="hint">asserted by you, not the clock</span></label>
+        <div class="inp"><input type="date" id="scan-shift"></div>
+      </div>
+      <div class="field">
+        <label>Recording time <span class="hint">read from this machine</span></label>
+        <p class="recnote" id="scan-clock"></p>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="scan-go">Record this scan</button>
+      <button class="btn ghost" type="button" id="scan-notdone">Declare the operation not done</button>
+    </div>
+    <div id="scan-result"></div>
+    <p class="note">The shift date is a day you assert; the recording time comes from this machine's clock and cannot be set from this page. They are stored and shown separately. An entry keyed in more than a day after the shift it claims is flagged — not refused, just visible.</p>
+  </section>
+
+  <!-- ───────── bundle ───────── -->
+  <section class="card panel" id="panel-bundle" hidden>
+    <h2>Look up a bundle</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="bundle-ticket">Bundle ticket</label>
+        <div class="inp"><input type="text" id="bundle-ticket" autocomplete="off" spellcheck="false" placeholder="LOT-1001-M-01"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn ghost" type="button" id="bundle-go">Show this bundle</button>
+      </div>
+    </div>
+    <div id="bundle-out"></div>
+  </section>
+
+  <!-- ───────── work in progress ───────── -->
+  <section class="card panel" id="panel-wip" hidden>
+    <h2>Work in progress, by operation</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="wip-line">Line</label>
+        <select id="wip-line"></select>
+      </div>
+      <div class="field">
+        <label for="wip-lot">Cut lot</label>
+        <select id="wip-lot"></select>
+      </div>
+      <div class="field">
+        <label for="wip-style">Style</label>
+        <select id="wip-style"></select>
+      </div>
+    </div>
+    <div id="wip-out"></div>
+  </section>
+
+  <!-- ───────── payout ───────── -->
+  <section class="card panel" id="panel-payout" hidden>
+    <h2>Shift payout sheet</h2>
+    <p class="hint">One sheet per shift date. Give it to the operators: every row carries the bundle, the operation, the pieces, the rate that was applied and the date that rate took effect, so anybody can check their own pay against their own coupons.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="payout-shift">Shift date</label>
+        <div class="inp"><input type="date" id="payout-shift"></div>
+      </div>
+      <div class="field">
+        <label for="payout-line">Line</label>
+        <select id="payout-line"></select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow">
+          <button class="btn primary" type="button" id="payout-go">Build the sheet</button>
+          <a class="btn ghost" id="payout-csv" href="#" download>Download CSV</a>
+        </div>
+      </div>
+    </div>
+    <div id="payout-out"></div>
+  </section>
+
+  <!-- ───────── missed scans ───────── -->
+  <section class="card panel" id="panel-gaps" hidden>
+    <h2>Bundles that skipped an operation</h2>
+    <p class="hint">A bundle scanned at a later operation with an earlier one unrecorded. It is either a skipped step or a missed scan, and only a person can say which — so close each row deliberately, by recording the scan against whoever did the work, or by declaring the operation not done with a reason.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="gaps-line">Line</label>
+        <select id="gaps-line"></select>
+      </div>
+      <div class="field">
+        <label for="gaps-lot">Cut lot</label>
+        <select id="gaps-lot"></select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow">
+          <button class="btn primary" type="button" id="gaps-go">Reconcile</button>
+          <a class="btn ghost" id="gaps-csv" href="#" download>Download CSV</a>
+        </div>
+      </div>
+    </div>
+    <div id="gaps-out"></div>
+  </section>
+
+  <!-- ───────── tickets ───────── -->
+  <section class="card panel" id="panel-tickets" hidden>
+    <h2>Cut a lot and print its tickets</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="lot-number">Cut lot number</label>
+        <div class="inp"><input type="text" id="lot-number" autocomplete="off" spellcheck="false" placeholder="LOT-1002"></div>
+      </div>
+      <div class="field">
+        <label for="lot-style">Style</label>
+        <select id="lot-style"></select>
+      </div>
+      <div class="field">
+        <label for="lot-cuton">Cut on</label>
+        <div class="inp"><input type="date" id="lot-cuton"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="lot-colour">Colour</label>
+        <div class="inp"><input type="text" id="lot-colour" autocomplete="off" placeholder="Navy"></div>
+      </div>
+      <div class="field">
+        <label for="lot-order">Order reference</label>
+        <div class="inp"><input type="text" id="lot-order" autocomplete="off" placeholder="PO-77421"></div>
+      </div>
+      <div class="field">
+        <label for="lot-line">Issue to line</label>
+        <div class="inp"><input type="text" id="lot-line" autocomplete="off" placeholder="LINE-A"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="lot-perbundle">Pieces per bundle</label>
+        <div class="inp"><input type="number" id="lot-perbundle" min="1" step="1" value="24" inputmode="numeric"></div>
+      </div>
+      <div class="field">
+        <label for="lot-sizes">Sizes and quantities <span class="hint">one per line: <code>M 100</code></span></label>
+        <div class="inp"><input type="text" id="lot-sizes" autocomplete="off" spellcheck="false" placeholder="S 72, M 100, L 48"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="lot-go">Cut the lot and make the tickets</button>
+    </div>
+    <h3 class="sub">Print tickets</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="print-lot">Cut lot</label>
+        <select id="print-lot"></select>
+      </div>
+      <div class="field">
+        <label for="print-size">Size <span class="hint">blank for every size</span></label>
+        <select id="print-size"></select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow">
+          <button class="btn ghost" type="button" id="print-go">Show the ticket sheet</button>
+        </div>
+      </div>
+    </div>
+    <div id="print-out"></div>
+  </section>
+
+  <!-- ───────── setup ───────── -->
+  <section class="card panel" id="panel-setup" hidden>
+    <h2>Setup and data</h2>
+    <h3 class="sub">The unit</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="unit-name">Unit name</label>
+        <div class="inp"><input type="text" id="unit-name" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="unit-market">Market <span class="hint">settles the currency</span></label>
+        <select id="unit-market"></select>
+      </div>
+      <div class="field">
+        <label for="unit-hours">Shift hours <span class="hint">printed on the sheet header only</span></label>
+        <div class="inp"><input type="text" id="unit-hours" autocomplete="off" placeholder="8"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="unit-go">Save the unit</button>
+      <button class="btn ghost" type="button" id="example-go">Load the worked example</button>
+    </div>
+
+    <h3 class="sub">Operators</h3>
+    <p class="hint">Operator names are personal data. They are stored in the one local file named in the top bar, written readable by your own user account and nobody else, and they are never sent anywhere.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="op-code">Card number</label>
+        <div class="inp"><input type="text" id="op-code" autocomplete="off" spellcheck="false" placeholder="OP-05"></div>
+      </div>
+      <div class="field">
+        <label for="op-name">Name</label>
+        <div class="inp"><input type="text" id="op-name" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="op-line">Line</label>
+        <div class="inp"><input type="text" id="op-line" autocomplete="off" placeholder="LINE-A"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="op-active">On the line</label>
+        <select id="op-active">
+          <option value="yes">Yes — can be scanned for</option>
+          <option value="no">No — left, or not on this line</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn ghost" type="button" id="op-go">Save the operator</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="breakdown board" id="op-table"><thead><tr><th>Card</th><th>Name</th><th>Line</th><th>On the line</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 class="sub">Styles and operation bills</h3>
+    <p class="hint">One line per operation: <code>sequence code name rate</code>, with the rate in <span id="minor-word">paise</span> per piece. Example: <code>10 SHJ Shoulder join 37.5</code>. The sequence is what makes a skipped step visible, so give every operation one.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="style-code">Style code</label>
+        <div class="inp"><input type="text" id="style-code" autocomplete="off" spellcheck="false" placeholder="TS-402"></div>
+      </div>
+      <div class="field">
+        <label for="style-name">Style name</label>
+        <div class="inp"><input type="text" id="style-name" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="style-from">Rates effective from <span class="hint">off your rate sheet</span></label>
+        <div class="inp"><input type="date" id="style-from"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="style-note">Rate sheet reference <span class="hint">what an operator can ask to see</span></label>
+      <div class="inp"><input type="text" id="style-note" autocomplete="off" placeholder="rate sheet 2026-11 rev 1"></div>
+    </div>
+    <div class="field">
+      <label for="style-ops">Operation bill</label>
+      <textarea id="style-ops" rows="8" spellcheck="false"></textarea>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="style-load">Load an existing style into the box</label>
+        <select id="style-load"></select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn ghost" type="button" id="style-go">Save the style</button>
+      </div>
+    </div>
+    <p class="note">Changing a rate here changes what the <em>next</em> scan pays. It cannot change what has already been earned: every scan carries its own snapshot of the rate and the date that rate took effect, and the payout sheet shows the snapshot. An operation that entries have already been recorded against cannot be deleted from a bill.</p>
+
+    <h3 class="sub">Where your data is</h3>
+    <div id="data-note"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — open-source tools for micro and small businesses.</span>
+    <span>Everything stays on this machine. No outbound connection of any kind.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

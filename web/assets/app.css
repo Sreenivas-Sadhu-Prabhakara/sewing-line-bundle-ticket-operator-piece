@@ -1,0 +1,107 @@
+/* Sewing-line bundle ticket & operator piece-rate — the few components the
+   shared kit does not carry: the scan verdict panel, the three-state work-in-
+   progress table, the payout sheet and the flag list. Everything is built from
+   the kit's own tokens so light and dark both work without a second palette. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 78ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.recnote { font-family: var(--mono); font-size: .82rem; color: var(--ink-3); margin: 10px 0 0; }
+
+.row3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .row3 { grid-template-columns: repeat(3, 1fr); } }
+
+textarea { width: 100%; font-family: var(--mono); font-size: .86rem; padding: 11px 13px;
+  border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+textarea:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+
+/* the scan verdict */
+.verdict { border-radius: var(--radius); padding: 16px 18px; margin: 16px 0 0;
+  border: 1px solid var(--line); background: var(--surface-2); }
+.verdict .head { font-weight: 800; letter-spacing: -.01em; font-size: 1.05rem; }
+.verdict .body { font-size: .9rem; color: var(--ink-2); margin-top: 4px; }
+.verdict .amount { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 1.6rem;
+  font-weight: 800; margin-top: 8px; }
+.verdict.ok { border-left: 4px solid var(--ok); }
+.verdict.ok .head, .verdict.ok .amount { color: var(--ok); }
+.verdict.warn { border-left: 4px solid var(--warn); }
+.verdict.warn .head { color: var(--warn); }
+.verdict.bad { border-left: 4px solid var(--bad); }
+.verdict.bad .head { color: var(--bad); }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.green::before { background: var(--ok); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.amber::before { background: var(--warn); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.red::before { background: var(--bad); }
+.chip.grey::before { background: var(--line-2); }
+
+/* flags and problems */
+.flags { list-style: none; padding: 0; margin: 14px 0 0; }
+.flags li { border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 8px;
+  background: var(--surface-2); padding: 10px 13px; margin: 0 0 8px; font-size: .86rem; color: var(--ink-2); }
+.flags li.bad { border-left-color: var(--bad); }
+.flags li .k { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); display: block; }
+.flags li .rule { display: block; margin-top: 5px; font-size: .78rem; color: var(--ink-3); }
+.flags li .rule::before { content: "rule: "; font-family: var(--mono); }
+
+.alarm { border: 1px solid var(--bad); border-left: 4px solid var(--bad); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bad) 8%, var(--surface)); padding: 14px 16px; margin: 0 0 18px; }
+.alarm h3 { margin: 0 0 6px; font-size: .95rem; color: var(--bad); }
+.alarm p, .alarm li { font-size: .85rem; color: var(--ink-2); margin: 4px 0; }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table.board { min-width: 760px; }
+table.board td.mono, table.board th.mono { font-family: var(--mono); font-size: .8rem; }
+table.board td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+table.board tr.refused td { color: var(--ink-3); }
+table.board tr.refused td.num { text-decoration: line-through; }
+table.board tr.op-head td { background: var(--surface-2); font-weight: 700; }
+table.board td.unknown { color: var(--warn); }
+table.board button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 124px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.green { border-left: 3px solid var(--ok); } .counts .c.green .n { color: var(--ok); }
+.counts .c.amber { border-left: 3px solid var(--warn); } .counts .c.amber .n { color: var(--warn); }
+.counts .c.red { border-left: 3px solid var(--bad); } .counts .c.red .n { color: var(--bad); }
+
+/* the payout sheet */
+.sheet h3 { margin: 22px 0 4px; font-size: 1rem; }
+.sheet .who { font-size: .82rem; color: var(--ink-3); margin: 0 0 8px; }
+.sheet .total { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 800; }
+.sheet .unrecorded { border: 1px solid var(--line); border-left: 3px solid var(--warn);
+  border-radius: 8px; background: var(--surface-2); padding: 12px 14px; margin: 8px 0; font-size: .86rem; }
+.sheet .unrecorded strong { color: var(--warn); }
+
+/* ticket preview */
+.ticketbox { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: #fff; padding: 12px; overflow-x: auto; }
+.ticketbox img { display: block; max-width: 100%; height: auto; }
+
+@media print {
+  .tabs, .btnrow, .flash, .hero, .foot, .topbar { display: none; }
+  .panel[hidden] { display: none; }
+  section.card { border: none; padding: 0; }
+}

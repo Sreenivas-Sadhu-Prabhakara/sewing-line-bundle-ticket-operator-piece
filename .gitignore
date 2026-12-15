@@ -1,0 +1,12 @@
+.tmp/
+/sewing-line-bundle-ticket-operator-piece
+/sewing-line-bundle-ticket-operator-piece.exe
+*-data.json
+*-data.json.tmp-*
+payout-*.csv
+missed-scans.csv
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Sewing-Line Bundle Ticket &amp; Operator Piece-Rate · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for garment sewing units in India and the Philippines: barcoded bundle tickets per cut lot and size, operator scans that pay each coupon once at the rate snapshotted onto the scan, live work in progress by operation, a missed-scan reconciliation, and a shift payout sheet an operator can check against their own coupons.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Bundle Ticket &amp; Piece-Rate <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Textiles &amp; apparel · India and the Philippines</p>
+    <h1>Bundle tickets, operator scans and a payout sheet a worker can check</h1>
+    <p class="lede">Cut parts move through sewing in bundles with a ticket on them, and operators tear a coupon per operation to be paid by the piece. Counting those coupons at shift end is slow, it goes wrong, and it is argued about. This tool is built around the argument rather than around the count: one coupon pays one operator once, at the rate that was in force when it was scanned, and the sheet shows the arithmetic.</p>
+    <div class="who">
+      <span class="pill">Garment sewing units on the bundle and coupon system</span>
+      <span class="pill">Append-only register · corrections, never edits</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+
+    <p><strong>It prints the tickets.</strong> Give it a cut lot — style, colour, order reference, the sizes and how many pieces go in a bundle — and it issues the bundles and draws a printable ticket for each. A size of 254 pieces at 25 a bundle is ten bundles and one of four; the four are not rounded up and not quietly dropped. Each ticket carries the bundle's identity, a <strong>Code 128</strong> barcode of its ticket code, the same code in readable characters underneath for when a label is torn, and one tear-off coupon per operation in the style's bill with the piece rate printed on it.</p>
+
+    <p><strong>It records the scans, and pays each coupon once.</strong> This is the part that matters on a noisy line, where an operator <em>will</em> pass the same ticket over the reader twice:</p>
+
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Same operator, again</h3>
+        <p>“Already recorded as entry #41, 24 pieces at 37.5 paise, ₹9.00. It has not been paid twice.” The second scan is <em>recorded</em> — not dropped — so a scanner that fires twice leaves a trace.</p>
+      </div>
+      <div class="feat">
+        <h3>A second operator</h3>
+        <p>“Not paid to you. Operation SHJ on bundle LOT-1001-M-01 was already recorded as entry #41 for operator OP-01 at 10:04. One bundle and operation pays one operator.” And it names the correction path, rather than letting anybody overwrite anybody.</p>
+      </div>
+      <div class="feat">
+        <h3>A missed scan</h3>
+        <p>Unpaid work. The reconciliation lists every bundle that skipped an operation, so it is settled on purpose rather than lost — with what the gap would be worth if it turns out to be a missed scan.</p>
+      </div>
+    </div>
+
+    <p><strong>It snapshots the rate onto the scan.</strong> The rate sheet is configuration and you can revise it. A revision changes what the <em>next</em> scan pays and cannot reach back into what somebody has already earned: every entry carries the rate it was recorded at, the date that rate took effect, and the rate-sheet reference an operator can ask to see. The payout sheet shows the snapshot, not today's bill.</p>
+
+    <p><strong>It never edits and never deletes.</strong> A miscount is put right by appending a <em>correction</em> that references the entry it supersedes, with a reason. The original stays in the register and is shown on the sheet at nought, saying what replaced it. A correction inherits the superseded entry's rate, so putting a count right six weeks later still pays the rate that was in force on the day. Earnings and work in progress are worked out by <em>replaying</em> the register every time they are asked for, so there is no stored total that can drift away from the entries it is supposed to summarise.</p>
+
+    <h2>A worked example</h2>
+
+    <p>A line sewing style TS-402. Bundle <code>LOT-1001-M-01</code>, 24 pieces. The bill, in sequence: 10&nbsp;SHJ shoulder join at 37.5 paise a piece, 20&nbsp;NKR neck rib at 90, 30&nbsp;NTS neck top-stitch at 55, 40&nbsp;SLA sleeve attach at 120, and so on.</p>
+
+    <ol class="steps">
+      <li>Operator <strong>OP-01</strong> scans <code>SHJ</code>. Recorded as entry #1: 24 pieces × 37.5 paise = 900 paise = <strong>₹9.00</strong>, rate effective 2026-11-01, rate sheet 2026-11 rev 1.</li>
+      <li>The reader fires again. <strong>Already recorded.</strong> Entry #2 is written as a double scan, pays nothing, and points at #1. OP-01's total is still ₹9.00.</li>
+      <li>Operator <strong>OP-02</strong> scans the same coupon. <strong>Not paid to you</strong> — entry #3, a conflict, names #1 and OP-01. The bundle flag list now says the operation was scanned twice after it was recorded.</li>
+      <li><strong>OP-03</strong> scans <code>NKR</code> (₹21.60) and then <code>SLA</code> (₹28.80) — but <code>NTS</code> at sequence 30 was never recorded. The tool flags it: <em>“operation NTS (neck top-stitch) is at sequence 30 in style TS-402's bill and has no recorded scan, while sequence 40 (SLA) on the same bundle does. Either the step was skipped, or the scan was missed and somebody has not been paid for it.”</em></li>
+      <li>Shift end. The payout sheet reads ₹9.00 to OP-01, nothing paid to OP-02 (with the refused row and its reason on the sheet), ₹50.40 to OP-03. Sheet total <strong>₹59.40</strong> over 3 paid lines and 72 pieces. One open sequence gap, worth ₹13.20 if it is a missed scan.</li>
+      <li>The supervisor finds OP-02 did do <code>NTS</code> and nobody scanned it. They record it. If instead the step genuinely does not apply to this size, they <em>declare it not done</em>, signed, with a reason. Those are opposite claims and the tool makes you pick one.</li>
+    </ol>
+
+    <h2>“Not recorded” is not “no work done”</h2>
+
+    <p>Three states, kept apart in the model, in the work-in-progress view, on the payout sheet and in the CSV, because two of them are opposite claims about whether a person worked:</p>
+
+    <ul>
+      <li><strong>Recorded</strong> — a scan stands. Somebody did it and somebody is being paid for it.</li>
+      <li><strong>Declared not done</strong> — somebody signed a declaration, with a reason, that the operation was not performed. This is the <em>only</em> thing in the tool that means no work was done.</li>
+      <li><strong>Not recorded</strong> — nothing is known. The work may have been done by somebody whose scan was missed. It is never shown as nought, never counted as “not done”, and never left out of a total that would then read as complete.</li>
+    </ul>
+
+    <p>The same applies to people. An operator with no scans appears on the sheet as <strong>“not recorded”</strong>, in its own list, with the words: <em>“No entry of any kind was recorded for this operator on this shift. That is not a finding that they did no work and it is not an amount of nought: it is an absence of information.”</em> On a payout sheet, “earned nothing” and “we have no record” are different sentences, and only one of them is safe to pay.</p>
+
+    <h2>The payout sheet</h2>
+
+    <p>One sheet per shift date, filterable by line. Every row carries the bundle, the size, the operation and its sequence number, the pieces, <strong>the rate applied and the date that rate took effect</strong>, the rate-sheet reference, and the amount — so an operator holding their own torn coupons can follow the arithmetic and check their own pay. Refused and superseded rows are on the sheet too, at nought, with the reason: a coupon that was torn and not paid is the thing a worker most needs to see.</p>
+
+    <p><strong>Money is integers.</strong> Amounts are held as whole minor units — paise in India, centavos in the Philippines — in <code>int64</code>. Rates are held in thousandths of a minor unit per piece, because 37.5 paise a piece is an ordinary rate on an ordinary rate sheet and a tool that could only hold whole paise would round every rate before it ever multiplied by a piece count. No floating point touches a wage anywhere in the tool.</p>
+
+    <p><strong>The rounding rule is stated and tested:</strong> half up, at each payout line, to the nearest minor unit. The sheet total is the sum of the already-rounded lines and never a rounding of a bigger sum. Half up rather than banker's rounding, because it is the rule a person doing the same sum with a pencil will use — and a sheet an operator cannot reproduce by hand is a sheet that does not settle an argument.</p>
+
+    <p>Before the sheet says it balances it checks itself twice: the total against the sum of every line on it, and the total against the sum of the operator sub-totals. If either disagrees it says <strong>do not pay this sheet</strong>.</p>
+
+    <h2>What it does not do</h2>
+
+    <p>It is <strong>not a payroll system</strong>: no attendance, no overtime, no minimum-wage top-up, no deductions, no payslip. It works out what the coupons come to and stops.</p>
+
+    <p>It <strong>implements no statute and checks no law</strong>, and it cannot make anybody compliant. Paying by the piece is regulated — in India by the <strong>Minimum Wages Act, 1948</strong> and the <strong>Code on Wages, 2019</strong>, which consolidates the wage laws and has been brought into force in stages; in the Philippines by the <strong>Labor Code of the Philippines (Presidential Decree No. 442)</strong>, Article 101, <em>Payment by results</em>. Whether a piece-rated operator's earnings reach the applicable minimum for the period worked is <strong>not</strong> computed here, and no rate in this tool is a legal rate: every rate is one you typed in, off your own rate sheet, with the date it took effect. Confirm the current position for yourself — commencement, notifications and wage orders change.</p>
+
+    <p>It produces <strong>no prescribed form and no statutory register</strong>. The CSV exports are this tool's own layout, for your own use.</p>
+
+    <p>It <strong>does not claim to be tamper-evident</strong>. There is no hash chain. The register is append-only <em>through this tool</em>; anybody who can write to the data file can change it with a text editor. What the tool does is re-read the file on every sheet and report the damage it can detect — a correction pointing at an entry that is no longer there, a forked correction chain, an entry against a bundle that does not exist, a paying entry with no rate — and stamp such a sheet <em>do not pay</em>. That is detection of likely damage, not proof of integrity.</p>
+
+    <p>It <strong>does not sync between machines</strong>. One machine, one file. Two scanning stations on two computers would be two separate registers and this tool cannot merge them.</p>
+
+    <p><strong>The barcode encoder has not been verified against published reference data, and no scanner compatibility is claimed.</strong> It implements Code 128 Code Set B with the modulo-103 check character and ten-module quiet zones, written out from the symbology's own structure with nothing outside the Go standard library. What <em>is</em> proved by its tests: the symbol table satisfies every structural rule of Code 128 that holds independently of the table — six elements and eleven modules per data character, seven and thirteen for the stop, every element one to four modules wide, an even number of bar modules in every character, and no two characters sharing a pattern — and an independent decoder reads every symbol the encoder produces back to the exact string it went in as, refusing one whose check character disagrees with its data. <strong>Print one ticket and pass it over your own reader before you print five hundred.</strong> The tool does not read barcodes: a handheld reader in keyboard-wedge mode types the ticket code into the box, which is how these readers normally work.</p>
+
+    <p>It <strong>cannot tell a skipped step from a missed scan</strong> and does not try. It reports the gap and leaves the decision to a person.</p>
+
+    <h2>Your data stays here</h2>
+
+    <p>Everything is in one plain JSON file on your own machine, wherever <code>-data</code> points. It holds <strong>operator names, their scans and their earnings</strong> — personal data about people's work and pay. It is written with permissions <code>0600</code>: readable and writable by the user account that runs the tool and by nobody else on that machine, plus anyone with administrator access to it and anyone who can read your backups.</p>
+
+    <p>The tool makes <strong>no outbound connection of any kind</strong> — no telemetry, no update check — and the interface loads nothing from any other origin. It listens on <code>127.0.0.1</code> by default, so nothing on your network can reach it. If you change <code>-addr</code> to a LAN address to put a scanning station on another machine, anyone who can reach that address can read and write the whole register; there is no login. Do that only on a network you control. Exported filenames carry a shift date and never a person.</p>
+
+    <h2>Install and run</h2>
+
+    <p>Go 1.25 or newer. Nothing else.</p>
+
+<pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/sewing-line-bundle-ticket-operator-piece.git
+cd sewing-line-bundle-ticket-operator-piece
+go build -o sewing-line-bundle-ticket-operator-piece .
+./sewing-line-bundle-ticket-operator-piece</code></pre>
+
+    <p>Then open <code>http://127.0.0.1:20615</code>. Under <strong>Setup &amp; data</strong> you can load a worked example to see how it behaves — every figure in it is invented for the demonstration and the rates are not a recommendation.</p>
+
+<pre><code>-addr 127.0.0.1:20615                                       address to listen on (loopback by default)
+-data ./sewing-line-bundle-ticket-operator-piece-data.json   the one local data file</code></pre>
+
+    <p>Checks: <code>gofmt -l .</code> (no output), <code>go vet ./...</code>, <code>go test ./...</code>.</p>
+
+    <h2>Nearby tools</h2>
+
+    <p>Three other Open MSME tools sit next to this one on piece-rate work, each in its own lane:</p>
+
+    <ul>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/handloom-piece-rate-wage-register/">Handloom piece-rate wage register</a> — piece-rate wages for handloom weavers.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/embroidery-stitch-count-pricing-zari/">Embroidery stitch-count pricing &amp; zari</a> — pricing embroidery by stitch count and material.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/pre-production-sample-submission/">Pre-production sample submission</a> — the sample approvals that happen before any of this is cut.</li>
+    </ul>
+
+    <p>This one stays on sewing-line bundle tickets and operator coupons.</p>
+
+    <h2>Licence and source</h2>
+
+    <p>MIT. Source: <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/sewing-line-bundle-ticket-operator-piece">github.com/Sreenivas-Sadhu-Prabhakara/sewing-line-bundle-ticket-operator-piece</a>. Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — open-source software for micro and small businesses in India and the Philippines.</p>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>.</span>
+    <span>MIT licensed · no tracking · nothing leaves your machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
