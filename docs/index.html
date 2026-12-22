@@ -123,14 +123,14 @@
 
     <p>Go 1.25 or newer. Nothing else.</p>
 
-<pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/sewing-line-bundle-ticket-operator-piece.git
+<pre tabindex="0"><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/sewing-line-bundle-ticket-operator-piece.git
 cd sewing-line-bundle-ticket-operator-piece
 go build -o sewing-line-bundle-ticket-operator-piece .
 ./sewing-line-bundle-ticket-operator-piece</code></pre>
 
     <p>Then open <code>http://127.0.0.1:20615</code>. Under <strong>Setup &amp; data</strong> you can load a worked example to see how it behaves — every figure in it is invented for the demonstration and the rates are not a recommendation.</p>
 
-<pre><code>-addr 127.0.0.1:20615                                       address to listen on (loopback by default)
+<pre tabindex="0"><code>-addr 127.0.0.1:20615                                       address to listen on (loopback by default)
 -data ./sewing-line-bundle-ticket-operator-piece-data.json   the one local data file</code></pre>
 
     <p>Checks: <code>gofmt -l .</code> (no output), <code>go vet ./...</code>, <code>go test ./...</code>.</p>
