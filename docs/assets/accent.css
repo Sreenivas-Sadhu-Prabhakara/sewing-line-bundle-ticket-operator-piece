@@ -1,1 +1,4 @@
 :root{--tool:#0f766e}
+
+/* phone width: let the brand wrap so the topbar fits 390px (check.sh) */
+@media (max-width: 480px) { .topbar .brand { white-space: normal; min-width: 0; } }

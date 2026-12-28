@@ -105,3 +105,6 @@ table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
   .panel[hidden] { display: none; }
   section.card { border: none; padding: 0; }
 }
+
+/* footer link sits in a span, which the shared underline rule misses */
+.foot span a { text-decoration: underline; text-underline-offset: 3px; }

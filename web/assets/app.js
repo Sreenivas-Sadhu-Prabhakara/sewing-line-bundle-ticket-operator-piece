@@ -9,8 +9,8 @@
  * an operator's name, a style name and a correction's reason are whatever
  * somebody typed, and they go into the page as text and never as markup.
  *
- * Every <option> this file creates is given an explicit value. An <option>
- * with no value submits its own label text, and a placeholder reading
+ * Every option element this file creates is given an explicit value. An option
+ * element with no value submits its own label text, and a placeholder reading
  * "— every line —" arriving at the server as a line name is a bug that has bitten
  * this catalog twice; the server refuses unknown selections as well. */
 (function () {

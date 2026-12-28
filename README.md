@@ -103,10 +103,15 @@ calculator, not a compliance check, and it does not make anybody compliant. Name
 what is still yours to do, and **confirm the current position for yourself** — commencement,
 notifications and wage orders change:
 
-- **India** — the **Minimum Wages Act, 1948** provides for minimum rates of wages to be fixed, and
-  for a minimum piece rate; the **Code on Wages, 2019** consolidates the wage laws and has been
-  brought into force in stages. Whether a piece-rated operator's earnings reach the applicable
-  minimum for the period worked is **not** computed here.
+- **India** — minimum rates of wages, for time work and for piece work, are notified by your
+  **State** under the **Code on Wages, 2019**, in force since **21 November 2025** for all
+  employments; it repealed the **Minimum Wages Act, 1948**, which still governs work done before that
+  date. No State rate may be below the central floor wage. The Code on Wages (Central) Rules,
+  notified 8 May 2026, bind only central-sphere workplaces; most small units follow their State's
+  rules, and where a State has not made new ones its old rules continue so far as they do not
+  conflict with the Code. Source: [PRS India, Code on Wages (Central) Rules, 2026](https://prsindia.org/billtrack/code-on-wages-central-rules-2026),
+  position as checked on 22 December 2026. Whether a piece-rated operator's earnings reach the
+  applicable minimum for the period worked is **not** computed here.
 - **Philippines** — the **Labor Code of the Philippines (Presidential Decree No. 442)**, Article 101,
   *Payment by results*, provides for the regulation of payment by results including piece rates.
   Regional wage orders and the applicable piece rates are **not** in this tool.
